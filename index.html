@@ -2,20 +2,58 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Tessel Architects</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Montserrat:wght@400;500;600;700&family=PT+Sans+Narrow:wght@400;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-C9ArcSlice.js?v=tessel-6"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-C9ArcSlice.css?v=tessel-6">
-    <link rel="stylesheet" href="./assets/project-stack.css?v=cursor-png">
+    <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <div id="root"></div>
+    <header class="top">
+      <a class="brand" href="./" aria-label="Tessel Architects home">
+        <img src="./logo.jpg" alt="Tessel" />
+      </a>
+      <nav class="top-nav" aria-label="Primary">
+        <a href="./work.html">Work</a>
+        <a href="./about.html">About</a>
+        <a href="./contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <main class="hero">
+      <h1>Tessel</h1>
+      <p>Create with intent.</p>
+    </main>
+
+    <section class="band" id="work">
+      <nav class="disciplines" aria-label="Disciplines">
+        <a href="./work.html#architecture">-Architecture</a>
+        <a href="./work.html#interior">-Interior Design</a>
+        <a href="./work.html#landscape">-Landscape</a>
+      </nav>
+
+      <div class="invite" id="contact">
+        <h2>Have a project in mind?</h2>
+        <p>Connect with us</p>
+        <a href="mailto:hello@tesselarchitects.in">hello@tesselarchitects.in</a>
+      </div>
+
+      <figure class="drawing">
+        <img src="./drawing.png" alt="Architectural elevation" />
+      </figure>
+
+      <footer class="band-footer">
+        <nav aria-label="Social">
+          <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="mailto:hello@tesselarchitects.in">Email</a>
+        </nav>
+        <p>Tessel Architects ©</p>
+      </footer>
+    </section>
   </body>
 </html>

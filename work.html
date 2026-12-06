@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Work — Tessel Architects</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="page-work">
+    <header class="top">
+      <a class="brand" href="./" aria-label="Tessel Architects home">
+        <img src="./logo.jpg" alt="Tessel" />
+      </a>
+      <nav class="top-nav" aria-label="Primary">
+        <a class="is-current" href="./work.html" aria-current="page">Work</a>
+        <a href="./about.html">About</a>
+        <a href="./contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <section class="gallery" aria-label="Projects">
+      <h1 id="gallery-title">Architecture</h1>
+      <div class="carousel">
+        <button class="carousel-btn" type="button" data-dir="-1" aria-label="Previous project">&lt;</button>
+        <div class="carousel-track" id="carousel-track"></div>
+        <button class="carousel-btn" type="button" data-dir="1" aria-label="Next project">&gt;</button>
+      </div>
+    </section>
+
+    <div class="page-gap"></div>
+
+    <section class="band">
+      <nav class="disciplines" aria-label="Disciplines">
+        <a data-cat="architecture" href="#architecture">-Architecture</a>
+        <a data-cat="interior" href="#interior">-Interior Design</a>
+        <a data-cat="landscape" href="#landscape">-Landscape</a>
+      </nav>
+
+      <div class="invite" id="contact">
+        <h2>Have a project in mind?</h2>
+        <p>Connect with us</p>
+        <a href="mailto:hello@tesselarchitects.in">hello@tesselarchitects.in</a>
+      </div>
+
+      <figure class="drawing">
+        <img src="./drawing.png" alt="Architectural elevation" />
+      </figure>
+
+      <footer class="band-footer">
+        <nav aria-label="Social">
+          <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="mailto:hello@tesselarchitects.in">Email</a>
+        </nav>
+        <p>Tessel Architects ©</p>
+      </footer>
+    </section>
+
+    <script type="module">
+      import { projects } from "./projects.js";
+
+      const labels = {
+        architecture: "Architecture",
+        interior: "Interior Design",
+        landscape: "Landscape",
+      };
+      const byCategory = {
+        architecture: projects.filter((project) => project.category === "architecture"),
+        interior: projects.filter((project) => project.category === "interior"),
+        landscape: projects.filter((project) => project.category === "landscape"),
+      };
+      let start = 0;
+
+      const title = document.getElementById("gallery-title");
+      const track = document.getElementById("carousel-track");
+      const links = document.querySelectorAll(".disciplines a");
+      const buttons = document.querySelectorAll(".carousel-btn");
+
+      function category() {
+        const hash = location.hash.replace("#", "");
+        return labels[hash] ? hash : "architecture";
+      }
+
+      function visibleCount() {
+        return window.matchMedia("(max-width: 720px)").matches ? 1 : 3;
+      }
+
+      function render() {
+        const cat = category();
+        const items = byCategory[cat];
+        const count = Math.min(visibleCount(), items.length);
+        title.textContent = labels[cat];
+        links.forEach((link) => {
+          const on = link.dataset.cat === cat;
+          link.classList.toggle("is-current", on);
+          if (on) link.setAttribute("aria-current", "true");
+          else link.removeAttribute("aria-current");
+        });
+        buttons.forEach((button) => {
+          button.hidden = items.length < 2;
+        });
+        track.replaceChildren();
+        for (let i = 0; i < count; i += 1) {
+          const project = items[(start + i) % items.length];
+          const link = document.createElement("a");
+          link.className = "project";
+          link.href = `./project.html?id=${encodeURIComponent(project.id)}`;
+          const photo = document.createElement("img");
+          photo.className = "project-photo";
+          photo.src = `/${project.images[0]}`;
+          photo.alt = "";
+          const caption = document.createElement("span");
+          caption.textContent = project.title;
+          link.append(photo, caption);
+          track.append(link);
+        }
+      }
+
+      buttons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const items = byCategory[category()];
+          const step = Number(button.dataset.dir);
+          start = (start + step + items.length) % items.length;
+          render();
+        });
+      });
+
+      window.addEventListener("hashchange", () => {
+        start = 0;
+        render();
+      });
+      window.addEventListener("resize", render);
+      render();
+    </script>
+  </body>
+</html>

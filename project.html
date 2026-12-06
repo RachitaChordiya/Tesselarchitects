@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project — Tessel Architects</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="./" aria-label="Tessel Architects home">
+        <img src="./logo.jpg" alt="Tessel" />
+      </a>
+      <nav class="top-nav" aria-label="Primary">
+        <a id="work-link" class="is-current" href="./work.html" aria-current="page">Work</a>
+        <a href="./about.html">About</a>
+        <a href="./contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <article class="story" id="story" hidden>
+      <h1 id="story-title"></h1>
+      <p class="story-sub" id="story-sub"></p>
+      <p class="story-tagline" id="story-tagline" hidden></p>
+      <div class="story-copy" id="story-copy"></div>
+      <dl class="story-facts" id="story-facts" hidden></dl>
+      <section class="story-notes" id="story-notes" hidden>
+        <h2>Notes</h2>
+      </section>
+      <div class="story-gallery" id="story-gallery"></div>
+    </article>
+
+    <div class="page-gap"></div>
+
+    <section class="band">
+      <nav class="disciplines" aria-label="Disciplines">
+        <a data-cat="architecture" href="./work.html#architecture">-Architecture</a>
+        <a data-cat="interior" href="./work.html#interior">-Interior Design</a>
+        <a data-cat="landscape" href="./work.html#landscape">-Landscape</a>
+      </nav>
+
+      <div class="invite">
+        <h2>Have a project in mind?</h2>
+        <p>Connect with us</p>
+        <a href="mailto:hello@tesselarchitects.in">hello@tesselarchitects.in</a>
+      </div>
+
+      <figure class="drawing">
+        <img src="./drawing.png" alt="Architectural elevation" />
+      </figure>
+
+      <footer class="band-footer">
+        <nav aria-label="Social">
+          <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="mailto:hello@tesselarchitects.in">Email</a>
+        </nav>
+        <p>Tessel Architects ©</p>
+      </footer>
+    </section>
+
+    <script type="module">
+      import { projects } from "./projects.js";
+
+      const params = new URLSearchParams(location.search);
+      const project = projects.find((item) => item.id === params.get("id"));
+      if (!project) {
+        location.replace("./work.html");
+      } else {
+        document.title = `${project.title} — Tessel Architects`;
+        document.getElementById("work-link").href = `./work.html#${project.category}`;
+        document.querySelectorAll(".disciplines a").forEach((link) => {
+          const on = link.dataset.cat === project.category;
+          link.classList.toggle("is-current", on);
+          if (on) link.setAttribute("aria-current", "true");
+        });
+        document.body.classList.add("page-work");
+
+        const story = document.getElementById("story");
+        story.hidden = false;
+        document.getElementById("story-title").textContent = project.title;
+        document.getElementById("story-sub").textContent = project.subtitle;
+
+        const tagline = document.getElementById("story-tagline");
+        if (project.tagline) {
+          tagline.hidden = false;
+          tagline.textContent = project.tagline;
+        }
+
+        const copy = document.getElementById("story-copy");
+        project.overview
+          .split(/\n\n+/)
+          .map((part) => part.trim())
+          .filter(Boolean)
+          .forEach((part) => {
+            const paragraph = document.createElement("p");
+            paragraph.textContent = part;
+            copy.append(paragraph);
+          });
+
+        const facts = [
+          ["Location", project.details.location],
+          ["Year", project.details.year],
+          ["Type", project.details.projectType],
+          ["Site area", project.details.siteArea],
+          ["Status", project.details.status],
+        ].filter(([, value]) => value);
+        const factList = document.getElementById("story-facts");
+        if (facts.length) {
+          factList.hidden = false;
+          facts.forEach(([label, value]) => {
+            const wrap = document.createElement("div");
+            const term = document.createElement("dt");
+            term.textContent = label;
+            const detail = document.createElement("dd");
+            detail.textContent = value;
+            wrap.append(term, detail);
+            factList.append(wrap);
+          });
+        }
+
+        const notes = document.getElementById("story-notes");
+        if (project.highlights.length) {
+          notes.hidden = false;
+          project.highlights.forEach((item) => {
+            const [heading, ...rest] = item.split("  -  ");
+            const block = document.createElement("article");
+            const strong = document.createElement("strong");
+            strong.textContent = heading.trim();
+            block.append(strong);
+            if (rest.length) {
+              const paragraph = document.createElement("p");
+              paragraph.textContent = rest.join("  -  ").trim();
+              block.append(paragraph);
+            }
+            notes.append(block);
+          });
+        }
+
+        const gallery = document.getElementById("story-gallery");
+        project.images.forEach((src) => {
+          const image = document.createElement("img");
+          image.src = `/${src}`;
+          image.alt = project.title;
+          gallery.append(image);
+        });
+      }
+    </script>
+  </body>
+</html>

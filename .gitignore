@@ -7,6 +7,9 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
+# Local design preview server. The published site is the pages at the repo root.
+_design/
+
 # Local / build leftovers (repo is static-only)
 node_modules
 dist
