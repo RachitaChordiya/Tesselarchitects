@@ -24,18 +24,25 @@
       </nav>
     </header>
 
+    <div class="page-lead">
+      <div class="invite">
+        <h2>Have a project in mind?</h2>
+        <p>Connect with us</p>
+        <a href="mailto:hello@tesselarchitects.in">hello@tesselarchitects.in</a>
+        <div class="invite-leaves" aria-hidden="true">
+          <span class="leaf invite-leaf invite-leaf-a"></span>
+          <span class="leaf invite-leaf invite-leaf-b"></span>
+          <span class="leaf invite-leaf invite-leaf-c"></span>
+        </div>
+      </div>
+    </div>
+
     <section class="band">
       <nav class="disciplines" aria-label="Disciplines">
         <a href="./work.html#architecture">-Architecture</a>
         <a href="./work.html#interior">-Interior Design</a>
         <a href="./work.html#landscape">-Landscape</a>
       </nav>
-
-      <div class="invite">
-        <h2>Have a project in mind?</h2>
-        <p>Connect with us</p>
-        <a href="mailto:hello@tesselarchitects.in">hello@tesselarchitects.in</a>
-      </div>
 
       <figure class="drawing">
         <img src="./drawing.png" alt="Architectural elevation" />
@@ -50,5 +57,83 @@
         <p>Tessel Architects ©</p>
       </footer>
     </section>
+    <script>
+      (function () {
+        var leaves = [
+          { el: document.querySelector(".invite-leaf-a"), x: -1, y: -1, rot: -18 },
+          { el: document.querySelector(".invite-leaf-b"), x: 1, y: 1, rot: 16 },
+          { el: document.querySelector(".invite-leaf-c"), x: 0.1, y: -1.4, rot: 8 }
+        ];
+        if (leaves.some(function (leaf) { return !leaf.el; })) return;
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var released = false;
+
+        function range(min, max) {
+          return min + Math.random() * (max - min);
+        }
+
+        function paint(leaf) {
+          leaf.el.style.transform =
+            "translate3d(" + leaf.px.toFixed(2) + "px, " + leaf.py.toFixed(2) + "px, 0) rotate(" + leaf.pr.toFixed(2) + "deg)";
+        }
+
+        function retarget(leaf) {
+          if (!leaf.settled) {
+            var signX = leaf.x < 0 ? -1 : 1;
+            var signY = leaf.y < 0 ? -1 : 1;
+            leaf.tx = signX * range(96, 132);
+            leaf.ty = signY * range(58, 88);
+            leaf.tr = leaf.rot + range(-6, 6);
+            return;
+          }
+          leaf.tx = leaf.homeX + range(-28, 28);
+          leaf.ty = leaf.homeY + range(-22, 22);
+          leaf.tr = leaf.homeR + range(-7, 7);
+        }
+
+        function tick() {
+          leaves.forEach(function (leaf) {
+            leaf.px += (leaf.tx - leaf.px) * leaf.ease;
+            leaf.py += (leaf.ty - leaf.py) * leaf.ease;
+            leaf.pr += (leaf.tr - leaf.pr) * leaf.ease;
+            if (Math.hypot(leaf.tx - leaf.px, leaf.ty - leaf.py) < 5) {
+              if (!leaf.settled) {
+                leaf.settled = true;
+                leaf.homeX = leaf.tx;
+                leaf.homeY = leaf.ty;
+                leaf.homeR = leaf.tr;
+              }
+              retarget(leaf);
+            }
+            paint(leaf);
+          });
+          window.requestAnimationFrame(tick);
+        }
+
+        function release() {
+          if (released) return;
+          released = true;
+          leaves.forEach(function (leaf) {
+            leaf.px = 0;
+            leaf.py = 0;
+            leaf.pr = leaf.rot;
+            leaf.ease = range(0.016, 0.022);
+            retarget(leaf);
+          });
+          window.requestAnimationFrame(tick);
+        }
+
+        if (reduce) return;
+
+        window.addEventListener(
+          "scroll",
+          function () {
+            if (window.scrollY > 20) release();
+          },
+          { passive: true }
+        );
+      })();
+    </script>
+    <script src="./tilt.js"></script>
   </body>
 </html>

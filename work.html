@@ -24,16 +24,20 @@
       </nav>
     </header>
 
-    <section class="gallery" aria-label="Projects">
-      <h1 id="gallery-title">Architecture</h1>
-      <div class="carousel">
-        <button class="carousel-btn" type="button" data-dir="-1" aria-label="Previous project">&lt;</button>
-        <div class="carousel-track" id="carousel-track"></div>
-        <button class="carousel-btn" type="button" data-dir="1" aria-label="Next project">&gt;</button>
-      </div>
-    </section>
-
-    <div class="page-gap"></div>
+    <main class="work">
+      <section class="work-group" id="architecture">
+        <h1>Architecture</h1>
+        <div class="work-grid" data-cat="architecture"></div>
+      </section>
+      <section class="work-group" id="interior">
+        <h2>Interior Design</h2>
+        <div class="work-grid" data-cat="interior"></div>
+      </section>
+      <section class="work-group" id="landscape">
+        <h2>Landscape</h2>
+        <div class="work-grid" data-cat="landscape"></div>
+      </section>
+    </main>
 
     <section class="band">
       <nav class="disciplines" aria-label="Disciplines">
@@ -41,12 +45,6 @@
         <a data-cat="interior" href="#interior">-Interior Design</a>
         <a data-cat="landscape" href="#landscape">-Landscape</a>
       </nav>
-
-      <div class="invite" id="contact">
-        <h2>Have a project in mind?</h2>
-        <p>Connect with us</p>
-        <a href="mailto:hello@tesselarchitects.in">hello@tesselarchitects.in</a>
-      </div>
 
       <figure class="drawing">
         <img src="./drawing.png" alt="Architectural elevation" />
@@ -65,78 +63,44 @@
     <script type="module">
       import { projects } from "./projects.js";
 
-      const labels = {
-        architecture: "Architecture",
-        interior: "Interior Design",
-        landscape: "Landscape",
-      };
       const byCategory = {
         architecture: projects.filter((project) => project.category === "architecture"),
         interior: projects.filter((project) => project.category === "interior"),
         landscape: projects.filter((project) => project.category === "landscape"),
       };
-      let start = 0;
 
-      const title = document.getElementById("gallery-title");
-      const track = document.getElementById("carousel-track");
+      document.querySelectorAll(".work-grid").forEach((grid) => {
+        const items = byCategory[grid.dataset.cat] || [];
+        items.forEach((project) => {
+          const link = document.createElement("a");
+          link.className = "project";
+          link.href = `./project.html#${encodeURIComponent(project.id)}`;
+          const photo = document.createElement("img");
+          photo.className = "project-photo";
+          photo.src = `/${project.images[0]}`;
+          photo.alt = project.title;
+          const caption = document.createElement("span");
+          caption.textContent = project.title;
+          link.append(photo, caption);
+          grid.append(link);
+        });
+      });
+
       const links = document.querySelectorAll(".disciplines a");
-      const buttons = document.querySelectorAll(".carousel-btn");
 
-      function category() {
+      function mark() {
         const hash = location.hash.replace("#", "");
-        return labels[hash] ? hash : "architecture";
-      }
-
-      function visibleCount() {
-        return window.matchMedia("(max-width: 720px)").matches ? 1 : 3;
-      }
-
-      function render() {
-        const cat = category();
-        const items = byCategory[cat];
-        const count = Math.min(visibleCount(), items.length);
-        title.textContent = labels[cat];
+        const current = byCategory[hash] ? hash : "architecture";
         links.forEach((link) => {
-          const on = link.dataset.cat === cat;
+          const on = link.dataset.cat === current;
           link.classList.toggle("is-current", on);
           if (on) link.setAttribute("aria-current", "true");
           else link.removeAttribute("aria-current");
         });
-        buttons.forEach((button) => {
-          button.hidden = items.length < 2;
-        });
-        track.replaceChildren();
-        for (let i = 0; i < count; i += 1) {
-          const project = items[(start + i) % items.length];
-          const link = document.createElement("a");
-          link.className = "project";
-          link.href = `./project.html?id=${encodeURIComponent(project.id)}`;
-          const photo = document.createElement("img");
-          photo.className = "project-photo";
-          photo.src = `/${project.images[0]}`;
-          photo.alt = "";
-          const caption = document.createElement("span");
-          caption.textContent = project.title;
-          link.append(photo, caption);
-          track.append(link);
-        }
       }
 
-      buttons.forEach((button) => {
-        button.addEventListener("click", () => {
-          const items = byCategory[category()];
-          const step = Number(button.dataset.dir);
-          start = (start + step + items.length) % items.length;
-          render();
-        });
-      });
-
-      window.addEventListener("hashchange", () => {
-        start = 0;
-        render();
-      });
-      window.addEventListener("resize", render);
-      render();
+      window.addEventListener("hashchange", mark);
+      mark();
     </script>
   </body>
 </html>

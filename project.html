@@ -45,12 +45,6 @@
         <a data-cat="landscape" href="./work.html#landscape">-Landscape</a>
       </nav>
 
-      <div class="invite">
-        <h2>Have a project in mind?</h2>
-        <p>Connect with us</p>
-        <a href="mailto:hello@tesselarchitects.in">hello@tesselarchitects.in</a>
-      </div>
-
       <figure class="drawing">
         <img src="./drawing.png" alt="Architectural elevation" />
       </figure>
@@ -69,7 +63,8 @@
       import { projects } from "./projects.js";
 
       const params = new URLSearchParams(location.search);
-      const project = projects.find((item) => item.id === params.get("id"));
+      const id = params.get("id") || decodeURIComponent(location.hash.replace(/^#/, ""));
+      const project = projects.find((item) => item.id === id);
       if (!project) {
         location.replace("./work.html");
       } else {
