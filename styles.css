@@ -331,8 +331,8 @@ a {
   width: 4.4rem;
   background: var(--red);
   aspect-ratio: 183 / 192;
-  -webkit-mask: url("./_design/north_leaf.png") center / contain no-repeat;
-  mask: url("./_design/north_leaf.png") center / contain no-repeat;
+  -webkit-mask: url("./north_leaf.png") center / contain no-repeat;
+  mask: url("./north_leaf.png") center / contain no-repeat;
 }
 
 .leaf-a {
