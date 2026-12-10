@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@500&family=Roboto:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;500&family=Roboto:wght@400;500&display=swap"
       rel="stylesheet"
     />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
@@ -15,7 +15,7 @@
   </head>
   <body>
     <div class="intro" id="intro">
-      <p>Tessel Architects</p>
+      <p><span>Tessel</span><span>Architects</span></p>
     </div>
     <header class="top">
       <a class="brand" href="./" aria-label="Tessel Architects home">
@@ -61,17 +61,41 @@
     <script src="./tilt.js"></script>
     <script>
       const intro = document.getElementById("intro");
-      const startIntro = () => intro.classList.add("is-ready");
-      const fallback = setTimeout(startIntro, 1200);
-      if (document.fonts && document.fonts.load) {
-        document.fonts.load('500 16px "Roboto Condensed"').then(() => {
-          clearTimeout(fallback);
-          startIntro();
-        }).catch(startIntro);
+      if (sessionStorage.getItem("tessel-intro")) {
+        intro.remove();
+      } else {
+        sessionStorage.setItem("tessel-intro", "1");
+        const startIntro = () => intro.classList.add("is-ready");
+        const fallback = setTimeout(startIntro, 1200);
+        if (document.fonts && document.fonts.load) {
+          document.fonts.load('500 16px "Roboto Condensed"').then(() => {
+            clearTimeout(fallback);
+            startIntro();
+          }).catch(startIntro);
+        }
+        intro.addEventListener("animationend", (event) => {
+          if (event.animationName === "intro-out") intro.remove();
+        });
       }
-      intro.addEventListener("animationend", (event) => {
-        if (event.animationName === "intro-out") intro.remove();
-      });
+
+      const title = document.querySelector(".hero h1");
+      const tagline = document.querySelector(".hero p");
+
+      function fitTagline() {
+        if (!title || !tagline) return;
+        const target = title.getBoundingClientRect().width;
+        if (!target) return;
+        tagline.style.width = "auto";
+        tagline.style.fontSize = "16px";
+        const natural = tagline.getBoundingClientRect().width;
+        if (!natural) return;
+        tagline.style.fontSize = `${(16 * target) / natural}px`;
+        tagline.style.width = `${target}px`;
+      }
+
+      fitTagline();
+      window.addEventListener("resize", fitTagline);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitTagline);
     </script>
   </body>
 </html>

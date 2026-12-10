@@ -245,7 +245,7 @@ a {
 @media (min-width: 721px) {
   .page-work .work {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1.5rem var(--work-gap-x);
     width: min(calc(100% - (var(--pad) * 2)), var(--work-max));
     margin-inline: auto;
@@ -364,6 +364,10 @@ a {
 }
 
 .intro p {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35em;
   margin: 0;
   color: var(--red);
   font-family: "Roboto Condensed", "Roboto", sans-serif;
@@ -372,17 +376,23 @@ a {
   letter-spacing: 0.18em;
   line-height: 1.15;
   text-align: center;
-  text-indent: 0.18em;
   text-transform: uppercase;
+}
+
+.intro span {
   opacity: 0;
 }
 
-.intro.is-ready p {
-  animation: intro-in 1.8s ease forwards;
+.intro.is-ready span:first-child {
+  animation: intro-in 0.85s ease forwards;
+}
+
+.intro.is-ready span:last-child {
+  animation: intro-in 0.85s ease 0.9s forwards;
 }
 
 .intro.is-ready {
-  animation: intro-out 0.8s ease 2.5s forwards;
+  animation: intro-out 0.8s ease 2.35s forwards;
 }
 
 @keyframes intro-in {
@@ -421,7 +431,7 @@ a {
 
 .leaf {
   position: absolute;
-  width: 4.4rem;
+  width: 2.75rem;
   background: var(--red);
   aspect-ratio: 183 / 192;
   -webkit-mask: url("./north_leaf.png") center / contain no-repeat;
@@ -475,9 +485,10 @@ a {
   z-index: 2;
   margin: 0;
   color: var(--red);
-  font-size: clamp(4.2rem, 8vw, 6.4rem);
+  font-family: "Roboto Condensed", "Roboto", sans-serif;
+  font-size: clamp(2.4rem, 4.2vw, 3.3rem);
   font-weight: 500;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.18em;
   line-height: 1;
   text-transform: uppercase;
 }
@@ -485,9 +496,16 @@ a {
 .hero p {
   position: relative;
   z-index: 2;
-  margin: 1.65rem 0 0;
-  font-size: 0.95rem;
-  letter-spacing: 0.04em;
+  width: max-content;
+  max-width: 100%;
+  margin: 1.65rem auto 0;
+  color: var(--ink);
+  font-family: "Roboto Condensed", "Roboto", sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -675,7 +693,6 @@ a {
 
   .hero p {
     margin-top: 1.15rem;
-    font-size: 0.92rem;
   }
 
   .band {
