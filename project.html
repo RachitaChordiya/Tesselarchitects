@@ -29,12 +29,8 @@
       <h1 id="story-title"></h1>
       <p class="story-sub" id="story-sub"></p>
       <p class="story-tagline" id="story-tagline" hidden></p>
-      <div class="story-copy" id="story-copy"></div>
+      <div class="story-flow" id="story-flow"></div>
       <dl class="story-facts" id="story-facts" hidden></dl>
-      <section class="story-notes" id="story-notes" hidden>
-        <h2>Notes</h2>
-      </section>
-      <div class="story-gallery" id="story-gallery"></div>
     </article>
 
     <div class="page-gap"></div>
@@ -89,16 +85,36 @@
           tagline.textContent = project.tagline;
         }
 
-        const copy = document.getElementById("story-copy");
-        project.overview
+        const paragraphs = project.overview
           .split(/\n\n+/)
           .map((part) => part.trim())
-          .filter(Boolean)
-          .forEach((part) => {
-            const paragraph = document.createElement("p");
-            paragraph.textContent = part;
-            copy.append(paragraph);
-          });
+          .filter(Boolean);
+        const images = [...project.images];
+        const flow = document.getElementById("story-flow");
+
+        const addImage = (src) => {
+          const figure = document.createElement("figure");
+          const image = document.createElement("img");
+          image.src = `/${src}`;
+          image.alt = project.title;
+          figure.append(image);
+          flow.append(figure);
+        };
+
+        const addParagraph = (text) => {
+          const paragraph = document.createElement("p");
+          paragraph.textContent = text;
+          flow.append(paragraph);
+        };
+
+        if (images.length) addImage(images.shift());
+
+        while (paragraphs.length || images.length) {
+          if (paragraphs.length) addParagraph(paragraphs.shift());
+          for (let count = 0; count < 2 && images.length; count += 1) {
+            addImage(images.shift());
+          }
+        }
 
         const facts = [
           ["Location", project.details.location],
@@ -121,31 +137,6 @@
           });
         }
 
-        const notes = document.getElementById("story-notes");
-        if (project.highlights.length) {
-          notes.hidden = false;
-          project.highlights.forEach((item) => {
-            const [heading, ...rest] = item.split("  -  ");
-            const block = document.createElement("article");
-            const strong = document.createElement("strong");
-            strong.textContent = heading.trim();
-            block.append(strong);
-            if (rest.length) {
-              const paragraph = document.createElement("p");
-              paragraph.textContent = rest.join("  -  ").trim();
-              block.append(paragraph);
-            }
-            notes.append(block);
-          });
-        }
-
-        const gallery = document.getElementById("story-gallery");
-        project.images.forEach((src) => {
-          const image = document.createElement("img");
-          image.src = `/${src}`;
-          image.alt = project.title;
-          gallery.append(image);
-        });
       }
     </script>
   </body>
