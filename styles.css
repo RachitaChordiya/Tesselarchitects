@@ -1,6 +1,7 @@
 :root {
   --red: #8e090b;
   --ink: #1a1a1a;
+  --paper: #fff;
   --pad: clamp(1.75rem, 4vw, 3.25rem);
   --logo: 72px;
   --masthead: calc(1.35rem + var(--logo) + 1.5rem);
@@ -19,13 +20,14 @@
 
 html {
   scroll-behavior: smooth;
+  background: var(--paper);
 }
 
 body {
   margin: 0;
   min-height: 100vh;
   color: var(--ink);
-  background: #fff;
+  background: var(--paper);
   font-family: "Roboto", sans-serif;
   font-weight: 400;
 }
@@ -67,22 +69,40 @@ a {
 
 .founder {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: clamp(2.5rem, 6vw, 5.5rem);
+  gap: clamp(2.25rem, 5vh, 3.25rem);
   background: var(--red);
   color: #fff;
   padding: clamp(3.5rem, 7vw, 5.5rem) clamp(2rem, 8vw, 7rem);
 }
 
+.founder-identity {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.founder-role {
+  margin: 0;
+  font-size: clamp(0.92rem, 1.2vw, 1.05rem);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+
 .founder-photo {
+  display: block;
   width: var(--square);
   aspect-ratio: 1;
   flex: none;
-  background: linear-gradient(145deg, #f7e7b0 0%, #f3b7c8 42%, #9fd6ef 100%);
+  object-fit: cover;
 }
 
-.founder p {
+.founder > p {
   max-width: 40rem;
   margin: 0;
   font-size: clamp(0.98rem, 1.25vw, 1.12rem);
@@ -97,9 +117,10 @@ a {
 
 .founder {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: clamp(2.5rem, 6vw, 5.5rem);
+  gap: clamp(2.25rem, 5vh, 3.25rem);
   background: var(--red);
   color: #fff;
   padding: clamp(3.5rem, 8vw, 5.5rem) clamp(2rem, 8vw, 7rem);
@@ -123,7 +144,7 @@ a {
 
 .page-gap {
   height: clamp(4.5rem, 10vw, 7rem);
-  background: #fff;
+  background: var(--paper);
 }
 
 .page-lead {
@@ -131,7 +152,7 @@ a {
   flex-direction: column;
   min-height: calc(100vh - var(--masthead) + clamp(2rem, 6vh, 4.5rem));
   min-height: calc(100dvh - var(--masthead) + clamp(2rem, 6vh, 4.5rem));
-  background: #fff;
+  background: var(--paper);
 }
 
 .page-about .page-lead {
@@ -146,7 +167,7 @@ a {
 }
 
 .work {
-  background: #fff;
+  background: var(--paper);
   color: var(--ink);
   padding: clamp(0.5rem, 2vh, 1.25rem) var(--pad) clamp(3.5rem, 8vh, 5.5rem);
 }
@@ -156,6 +177,10 @@ a {
 }
 
 .work-group {
+  scroll-margin-top: 1.25rem;
+}
+
+.work .project[id] {
   scroll-margin-top: 1.25rem;
 }
 
@@ -194,7 +219,7 @@ a {
   width: 100%;
   aspect-ratio: 1;
   object-fit: cover;
-  background: #fff;
+  background: var(--paper);
 }
 
 .project span {
@@ -205,6 +230,28 @@ a {
   letter-spacing: 0.12em;
   line-height: 1.35;
   text-transform: uppercase;
+}
+
+.page-work .work-group,
+.page-work .work-grid {
+  display: contents;
+}
+
+.page-work .work-group h1,
+.page-work .work-group h2 {
+  display: none;
+}
+
+@media (min-width: 721px) {
+  .page-work .work {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem var(--work-gap-x);
+    width: min(calc(100% - (var(--pad) * 2)), var(--work-max));
+    margin-inline: auto;
+    padding-right: 0;
+    padding-left: 0;
+  }
 }
 
 .story {
@@ -305,6 +352,52 @@ a {
   color: rgba(255, 255, 255, 0.55);
 }
 
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: #fff;
+}
+
+.intro p {
+  margin: 0;
+  color: var(--red);
+  font-family: "Roboto Condensed", "Roboto", sans-serif;
+  font-size: clamp(1.45rem, 5.4vw, 2.8rem);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  line-height: 1.15;
+  text-align: center;
+  text-indent: 0.18em;
+  text-transform: uppercase;
+  opacity: 0;
+}
+
+.intro.is-ready p {
+  animation: intro-in 1.8s ease forwards;
+}
+
+.intro.is-ready {
+  animation: intro-out 0.8s ease 2.5s forwards;
+}
+
+@keyframes intro-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes intro-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
 .hero {
   position: relative;
   display: flex;
@@ -316,7 +409,7 @@ a {
   padding: 2.5rem var(--pad);
   overflow: hidden;
   text-align: center;
-  background: #fff;
+  background: var(--paper);
 }
 
 .hero-leaves {
@@ -398,6 +491,10 @@ a {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .intro {
+    display: none;
+  }
+
   .leaf-a,
   .leaf-b,
   .leaf-c {
@@ -505,7 +602,7 @@ a {
 .drawing {
   width: min(640px, 72%);
   margin: 3.25rem auto 2.75rem;
-  background: #fff;
+  background: var(--paper);
 }
 
 .drawing img {
@@ -629,12 +726,20 @@ a {
   .founder {
     flex-direction: column;
     align-items: center;
-    gap: 1.35rem;
+    gap: 2.15rem;
     padding: 2.4rem var(--pad) 0.4rem;
     text-align: center;
   }
 
-  .founder p {
+  .founder-identity {
+    gap: 0.75rem;
+  }
+
+  .founder-role {
+    font-size: 0.82rem;
+  }
+
+  .founder > p {
     max-width: 18rem;
     font-size: 0.82rem;
     font-weight: 400;
@@ -646,23 +751,11 @@ a {
     display: none;
   }
 
-  .work {
-    padding-top: 0.35rem;
-  }
-
-  .work-group h1,
-  .work-group h2 {
-    font-size: 0.72rem;
-    letter-spacing: 0.2em;
-  }
-
-  .work-grid {
+  .page-work .work {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.7rem var(--work-gap-x);
-    width: 100%;
-  }
-
-  .project span {
-    display: none;
+    padding-top: 0.35rem;
   }
 
   .band {

@@ -7,12 +7,16 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@500&family=Roboto:wght@400;500&display=swap"
       rel="stylesheet"
     />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
+    <div class="intro" id="intro">
+      <p>Tessel Architects</p>
+    </div>
     <header class="top">
       <a class="brand" href="./" aria-label="Tessel Architects home">
         <img src="./logo.jpg" alt="Tessel" />
@@ -31,7 +35,7 @@
         <span class="leaf leaf-c"></span>
       </div>
       <h1>Tessel</h1>
-      <p>Create with intent.</p>
+      <p>Recurring by Design</p>
     </main>
 
     <section class="band" id="work">
@@ -47,13 +51,27 @@
 
       <footer class="band-footer">
         <nav aria-label="Social">
-          <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
-          <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://www.instagram.com/tesselarchitects/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://www.linkedin.com/company/tesselarchitects/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           <a href="mailto:hello@tesselarchitects.in">Email</a>
         </nav>
         <p>Tessel Architects ©</p>
       </footer>
     </section>
     <script src="./tilt.js"></script>
+    <script>
+      const intro = document.getElementById("intro");
+      const startIntro = () => intro.classList.add("is-ready");
+      const fallback = setTimeout(startIntro, 1200);
+      if (document.fonts && document.fonts.load) {
+        document.fonts.load('500 16px "Roboto Condensed"').then(() => {
+          clearTimeout(fallback);
+          startIntro();
+        }).catch(startIntro);
+      }
+      intro.addEventListener("animationend", (event) => {
+        if (event.animationName === "intro-out") intro.remove();
+      });
+    </script>
   </body>
 </html>

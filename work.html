@@ -10,6 +10,7 @@
       href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap"
       rel="stylesheet"
     />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body class="page-work">
@@ -25,15 +26,15 @@
     </header>
 
     <main class="work">
-      <section class="work-group" id="architecture">
+      <section class="work-group">
         <h1>Architecture</h1>
         <div class="work-grid" data-cat="architecture"></div>
       </section>
-      <section class="work-group" id="interior">
+      <section class="work-group">
         <h2>Interior Design</h2>
         <div class="work-grid" data-cat="interior"></div>
       </section>
-      <section class="work-group" id="landscape">
+      <section class="work-group">
         <h2>Landscape</h2>
         <div class="work-grid" data-cat="landscape"></div>
       </section>
@@ -52,8 +53,8 @@
 
       <footer class="band-footer">
         <nav aria-label="Social">
-          <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
-          <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://www.instagram.com/tesselarchitects/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://www.linkedin.com/company/tesselarchitects/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           <a href="mailto:hello@tesselarchitects.in">Email</a>
         </nav>
         <p>Tessel Architects ©</p>
@@ -71,18 +72,24 @@
 
       document.querySelectorAll(".work-grid").forEach((grid) => {
         const items = byCategory[grid.dataset.cat] || [];
-        items.forEach((project) => {
-          const link = document.createElement("a");
-          link.className = "project";
-          link.href = `./project.html#${encodeURIComponent(project.id)}`;
-          const photo = document.createElement("img");
-          photo.className = "project-photo";
-          photo.src = `/${project.images[0]}`;
-          photo.alt = project.title;
-          const caption = document.createElement("span");
-          caption.textContent = project.title;
-          link.append(photo, caption);
-          grid.append(link);
+        items.forEach((project, projectIndex) => {
+          const sources = project.covers?.length
+            ? project.covers
+            : [project.cover || project.images[0]];
+          sources.forEach((src, sourceIndex) => {
+            const link = document.createElement("a");
+            link.className = "project";
+            if (projectIndex === 0 && sourceIndex === 0) link.id = grid.dataset.cat;
+            link.href = `./project.html#${encodeURIComponent(project.id)}`;
+            const photo = document.createElement("img");
+            photo.className = "project-photo";
+            photo.src = `/${src}`;
+            photo.alt = project.title;
+            const caption = document.createElement("span");
+            caption.textContent = project.title;
+            link.append(photo, caption);
+            grid.append(link);
+          });
         });
       });
 

@@ -14,6 +14,7 @@ export const projects = [
       "siteArea": "4160 sq.ft.",
       "status": "Proposed"
     },
+    "cover": "images/covers/courtyard.png",
     "highlights": [
       "A continuous spatial axis  -  The linearity of the plot becomes the organising principle of the house. Front yard, living, staircase, dining and rear landscape unfold along a single connected sequence rather than as isolated rooms.",
       "The double-height living volume  -  The living room forms the spatial heart of the residence. Its generous vertical volume brings light into the centre of the plan while establishing visual connections with the family space above.",
@@ -57,6 +58,7 @@ export const projects = [
       "An uninterrupted ground-floor landscape  -  Living, dining and the backyard are conceived as one continuous spatial field. The absence of unnecessary partitions allows the ground floor to remain flexible, with the pool and outdoor seating becoming extensions of the interior rather than separate destinations.",
       "Vaastu integrated into the plan  -  The spatial arrangement responds to Vaastu principles without compromising the openness of the house. The kitchen occupies the south-east, the principal ground-floor bedroom sits towards the south-west, and the staircase is positioned along the south, while the upper level accommodates a family space and three private bedroom suites."
     ],
+    "cover": "images/covers/dreamy.png",
     "images": [
       "images/projects/vaara-a08/1.png",
       "images/projects/vaara-a08/2.png",
@@ -87,6 +89,7 @@ export const projects = [
       "status": "Proposed"
     },
     "highlights": [],
+    "cover": "images/covers/stone-house.png",
     "images": [
       "images/projects/vaara-b08/1.png",
       "images/projects/vaara-b08/2.png",
@@ -121,6 +124,7 @@ export const projects = [
       "Double-height social core  -  The living and dining area forms the spatial heart of the villa, while the first-floor family seating overlooks this volume, creating visual connectivity between both floors.",
       "Distinctive first-floor balcony  -  A semi-circular standing balcony faces the main road, introducing a sculptural architectural element and creating a prominent feature on the façade."
     ],
+    "cover": "images/covers/light-house.png",
     "images": [
       "images/projects/vaara-b66/1.png",
       "images/projects/vaara-b66/2.png",
@@ -154,6 +158,7 @@ export const projects = [
       "Spacious walk-in wardrobe planned for efficient organization while maintaining a luxurious aesthetic.",
       "Layered ambient lighting and premium material finishes enhance depth, comfort, and the overall spatial experience."
     ],
+    "cover": "images/covers/master-bedroom.png",
     "images": [
       "images/projects/master-bedroom/1.png",
       "images/projects/master-bedroom/2.png",
@@ -186,6 +191,7 @@ export const projects = [
       "Custom ceiling design integrated with lighting to enhance ambience.",
       "Unified material and colour palette creating continuity between living and kitchen spaces."
     ],
+    "cover": "images/covers/surana.png",
     "images": [
       "images/projects/surana-residence/1.png",
       "images/projects/surana-residence/2.png",
@@ -217,6 +223,7 @@ export const projects = [
       "Functional storage solutions are seamlessly incorporated into the furniture design, maximizing usability while maintaining visual simplicity.",
       "Bedrooms are personalized through feature walls, textured finishes, and integrated wardrobes, creating calm and luxurious private spaces."
     ],
+    "cover": "images/covers/shrichand-jain.png",
     "images": [
       "images/projects/shrichand-jain/living-1.png",
       "images/projects/shrichand-jain/kitchen-1.png",
