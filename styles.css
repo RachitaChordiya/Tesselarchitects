@@ -3,7 +3,7 @@
   --ink: #1a1a1a;
   --paper: #fff;
   --pad: clamp(1.75rem, 4vw, 3.25rem);
-  --logo: 72px;
+  --logo: 60px;
   --masthead: calc(1.35rem + var(--logo) + 1.5rem);
   --work-gap-x: 1.2rem;
   --work-cols: 3;
@@ -106,7 +106,7 @@ a {
   max-width: 40rem;
   margin: 0;
   font-size: clamp(0.98rem, 1.25vw, 1.12rem);
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1.45;
   text-align: justify;
 }
@@ -246,8 +246,9 @@ a {
   .page-work .work {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 1.5rem var(--work-gap-x);
-    width: min(calc(100% - (var(--pad) * 2)), var(--work-max));
+    column-gap: 2.5rem;
+    row-gap: 2.25rem;
+    width: min(calc(100% - (var(--pad) * 2)), 68rem);
     margin-inline: auto;
     padding-right: 0;
     padding-left: 0;
@@ -665,7 +666,7 @@ a {
   }
 
   .top-nav {
-    gap: 0.85rem;
+    gap: 1.25rem;
     padding-top: 0;
   }
 

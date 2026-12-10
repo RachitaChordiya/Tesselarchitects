@@ -253,7 +253,7 @@ export const projects = [
       "status": ""
     },
     "highlights": [],
-    "cover": "images/red_landscape.png",
+    "cover": "images/covers/public-park.png",
     "images": [
       "images/landscape.png"
     ],
