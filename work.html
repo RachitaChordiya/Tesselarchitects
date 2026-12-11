@@ -55,7 +55,6 @@
         <nav aria-label="Social">
           <a href="https://www.instagram.com/tesselarchitects/" target="_blank" rel="noopener noreferrer">Instagram</a>
           <a href="https://www.linkedin.com/company/tesselarchitects/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a href="mailto:hello@tesselarchitects.in">Email</a>
         </nav>
         <p>Tessel Architects ©</p>
       </footer>
@@ -72,14 +71,13 @@
 
       document.querySelectorAll(".work-grid").forEach((grid) => {
         const items = byCategory[grid.dataset.cat] || [];
-        items.forEach((project, projectIndex) => {
+        items.forEach((project) => {
           const sources = project.covers?.length
             ? project.covers
             : [project.cover || project.images[0]];
-          sources.forEach((src, sourceIndex) => {
+          sources.forEach((src) => {
             const link = document.createElement("a");
             link.className = "project";
-            if (projectIndex === 0 && sourceIndex === 0) link.id = grid.dataset.cat;
             link.href = `./project.html#${encodeURIComponent(project.id)}`;
             const photo = document.createElement("img");
             photo.className = "project-photo";
@@ -93,11 +91,16 @@
         });
       });
 
+      const groups = document.querySelectorAll(".work-group");
       const links = document.querySelectorAll(".disciplines a");
 
-      function mark() {
-        const hash = location.hash.replace("#", "");
-        const current = byCategory[hash] ? hash : "architecture";
+      function showCategory() {
+        const hash = decodeURIComponent(location.hash.replace(/^#/, ""));
+        const current = Object.hasOwn(byCategory, hash) ? hash : "";
+        groups.forEach((group) => {
+          const cat = group.querySelector(".work-grid")?.dataset.cat;
+          group.hidden = Boolean(current) && cat !== current;
+        });
         links.forEach((link) => {
           const on = link.dataset.cat === current;
           link.classList.toggle("is-current", on);
@@ -106,8 +109,19 @@
         });
       }
 
-      window.addEventListener("hashchange", mark);
-      mark();
+      window.addEventListener("hashchange", () => {
+        showCategory();
+        window.scrollTo(0, 0);
+      });
+      window.addEventListener("popstate", showCategory);
+      document.querySelector('.top-nav a[href="./work.html"]')?.addEventListener("click", (event) => {
+        if (!location.hash) return;
+        event.preventDefault();
+        history.pushState(null, "", location.pathname + location.search);
+        showCategory();
+        window.scrollTo(0, 0);
+      });
+      showCategory();
     </script>
   </body>
 </html>
